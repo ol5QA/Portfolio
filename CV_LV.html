@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oļesja Teivāne | Strategic Lead & Process Expert</title>
+    <!-- Tailwind CSS для стилизации -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- GSAP для анимаций -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&family=Outfit:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            background-color: #fff;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Эффект параллакса для фона */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 140%;
+            z-index: -1;
+            background: radial-gradient(circle at 70% 20%, #eff6ff 0%, #ffffff 100%);
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-chip {
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 99px;
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            display: inline-block;
+            margin: 2px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* Анимация появления элементов */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Навигация -->
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center bg-white/70 backdrop-blur-md border-b border-slate-100">
+        <div class="font-extrabold text-xl md:text-2xl tracking-tighter uppercase text-slate-900">
+            Oļesja <span class="text-blue-600">Teivāne</span>
+        </div>
+        <div class="hidden md:flex space-x-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+            <a href="#experience" class="nav-link hover:text-blue-600">Pieredze</a>
+            <a href="#education" class="nav-link hover:text-blue-600">Izglītība</a>
+            <a href="#contact" class="nav-link hover:text-blue-600">Kontakti</a>
+        </div>
+        <a href="mailto:olesya.teivan@gmail.com" class="md:hidden text-blue-600">
+            <i class="fas fa-envelope text-xl"></i>
+        </a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="parallax-bg" id="hero-bg"></div>
+        <div class="container mx-auto px-6 z-10 text-center">
+            <!-- Строчка убрана по запросу -->
+            
+            <h1 class="text-6xl md:text-8xl font-black text-slate-900 mb-6 tracking-tighter uppercase leading-none italic" id="hero-title">
+                Oļesja <br> <span class="text-blue-600">Teivāne.</span>
+            </h1>
+
+            <!-- Девиз в одну строку -->
+            <div class="mt-4" id="hero-sub">
+                <p class="max-w-6xl mx-auto text-sm sm:text-lg md:text-2xl text-slate-800 font-extrabold tracking-tight leading-relaxed whitespace-nowrap overflow-hidden text-ellipsis px-2">
+                    No haosa uz skaidrību <span class="mx-2 md:mx-3 text-blue-500">|</span> 
+                    20 gadu pieredze dažādās nozarēs <span class="mx-2 md:mx-3 text-blue-500">|</span> 
+                    Procesi un komandas
+                </p>
+            </div>
+
+            <div class="mt-16">
+                <a href="#experience" class="inline-flex items-center justify-center w-12 h-12 border-2 border-slate-200 rounded-full text-slate-400 hover:text-blue-600 hover:border-blue-600 transition-all duration-300">
+                    <i class="fas fa-chevron-down animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-32 bg-slate-50/50 relative">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-4xl font-extrabold mb-20 text-center uppercase tracking-tighter italic">Profesionālā evolūcija</h2>
+            
+            <div class="space-y-10">
+                
+                <!-- RGP -->
+                <div class="glass-card p-8 md:p-12 rounded-[2.5rem] reveal border border-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2 block">Kvalitātes vadība</span>
+                            <h3 class="text-2xl font-black text-slate-900">Programmatūras kvalitātes eksperte</h3>
+                            <p class="text-slate-400 font-bold text-sm mt-1">SIA "RGP" | 03.2024. — 09.2025.</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Sistēmu kvalitātes nodrošināšana caur precīzu analīzi. Kompleksu testēšanas scenāriju izstrāde, kļūdu vadība un cieša sadarbība ar izstrādes komandām produkta pilnveidei.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-chip">QA Manual</span> <span class="skill-chip">Jira</span> <span class="skill-chip">Regression Testing</span> 
+                        <span class="skill-chip">UX/UI Audit</span> <span class="skill-chip">Test Planning</span> <span class="skill-chip">Defect Management</span>
+                        <span class="skill-chip">Team Coordination</span>
+                    </div>
+                </div>
+
+                <!-- Education Experience -->
+                <div class="glass-card p-8 md:p-12 rounded-[2.5rem] reveal border border-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2 block">Pedagoģiskā Līderība</span>
+                            <h3 class="text-2xl font-black text-slate-900">Dizaina un tehnoloģiju skolotāja</h3>
+                            <p class="text-slate-400 font-bold text-sm mt-1">Daugavpils Centra / J.Raiņa 6.vidusskola | 2020 — 2023</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Apmācību ekosistēmas vadība: mācību procesa plānošana 4.-12. klasēm, interaktīvu metodisko materiālu izstrāde un MI rīku integrācija ikdienas darbā.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-chip">Mācību materiālu izstrāde</span> <span class="skill-chip">Canva</span> <span class="skill-chip">Miro</span> 
+                        <span class="skill-chip">AI Prompt Engineering</span> <span class="skill-chip">Project Management</span> <span class="skill-chip">3D Printing</span>
+                    </div>
+                </div>
+
+                <!-- Illustrator -->
+                <div class="glass-card p-8 md:p-12 rounded-[2.5rem] reveal border border-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2 block">Operacionālā vadība</span>
+                            <h3 class="text-2xl font-black text-slate-900">Darba procesu menedžere</h3>
+                            <p class="text-slate-400 font-bold text-sm mt-1">SIA "Illustrator" | 2018 — 2019</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Efektīva darba plūsmas organizēšana: no resursu plānošanas un projektu koordinēšanas līdz starpniecībai starp klientu prasībām un izpildes komandu.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-chip">Process Optimization</span> <span class="skill-chip">Resource Planning</span> <span class="skill-chip">Trello</span> 
+                        <span class="skill-chip">Workflow Design</span> <span class="skill-chip">Client Management</span>
+                    </div>
+                </div>
+
+                <!-- Entrepreneurship -->
+                <div class="glass-card p-8 md:p-12 rounded-[2.5rem] reveal border border-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2 block">Uzņēmējdarbība</span>
+                            <h3 class="text-2xl font-black text-slate-900 italic">Labdarības veikala dibinātāja</h3>
+                            <p class="text-slate-400 font-bold text-sm mt-1">"Otrā iespēja" | 2015 — 2019</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Pilna cikla sociālā uzņēmuma izveide un vadība. Finanšu plānošana, mārketinga stratēģija un brīvprātīgo personāla vadība un iedvesmošana.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-chip">Social Entrepreneurship</span> <span class="skill-chip">Team Leadership</span> <span class="skill-chip">Financial Management</span> 
+                        <span class="skill-chip">Marketing Strategy</span> <span class="skill-chip">Community Relations</span>
+                    </div>
+                </div>
+
+                <!-- Early Career -->
+                <div class="glass-card p-8 md:p-12 rounded-[2.5rem] reveal border border-white">
+                    <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-2 block">Karjeras pirmsākumi</span>
+                            <h3 class="text-2xl font-black text-slate-900 italic">Pieredze dažādās darbības sfērās</h3>
+                            <p class="text-slate-400 font-bold text-sm mt-1">Dažādi uzņēmumi | 2006 — 2014</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed">Daudzpusīgas iemaņas, kas veidoja izpratni par biznesa operācijām: no noliktavas loģistikas un krājumu vadības līdz aktīvai pārdošanai mazumtirdzniecībā un mārketinga pamatiem.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-chip">Warehouse Management</span> <span class="skill-chip">Retail Sales</span> <span class="skill-chip">Marketing Basics</span> 
+                        <span class="skill-chip">Customer Service</span> <span class="skill-chip">Logistics</span> <span class="skill-chip">Inventory Control</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-32 bg-white">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <h2 class="text-4xl font-extrabold mb-16 section-title uppercase tracking-tighter italic">Akadēmiskā bāze</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Current -->
+                <div class="p-10 border border-slate-100 bg-blue-50/20 rounded-[2rem] reveal relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-graduation-cap text-6xl"></i>
+                    </div>
+                    <span class="text-[10px] font-bold text-blue-600 uppercase tracking-widest">2025 — Pašlaik</span>
+                    <h4 class="text-xl font-bold mt-3 mb-6 leading-tight uppercase">Mākslas menedžments</h4>
+                    <p class="text-sm text-slate-500 mb-6">Daugavpils Universitāte (Bakalaurs)</p>
+                    <div class="space-y-3">
+                        <div class="flex items-start text-xs font-bold text-slate-700 bg-white/80 p-3 rounded-xl border border-blue-50">
+                            <i class="fas fa-globe mr-3 mt-0.5 text-blue-500"></i> ERASMUS+: Producēšana & Režija
+                        </div>
+                        <div class="flex items-start text-xs font-bold text-slate-700 bg-white/80 p-3 rounded-xl border border-blue-50">
+                            <i class="fas fa-industry mr-3 mt-0.5 text-blue-500"></i> Procesu vadība uzņēmumos
+                        </div>
+                        <div class="flex items-start text-xs font-bold text-slate-700 bg-white/80 p-3 rounded-xl border border-blue-50">
+                            <i class="fas fa-hand-holding-heart mr-3 mt-0.5 text-blue-500"></i> Sociālā uzņēmējdarbība
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MA -->
+                <div class="p-10 border border-slate-100 bg-slate-50/50 rounded-[2rem] reveal">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">2014 — 2017</span>
+                    <h4 class="text-xl font-bold mt-3 mb-6 leading-tight uppercase">Starpkultūru attiecības</h4>
+                    <p class="text-sm text-slate-500 mb-6">Daugavpils Universitāte (Maģistrs)</p>
+                    <p class="text-xs text-slate-500 leading-relaxed italic">Padziļināta projektu plānošana (NVO, ES fondi), risku analīze un starpkultūru komunikācijas iemaņas.</p>
+                </div>
+
+                <!-- BA -->
+                <div class="p-10 border border-slate-100 bg-slate-50/50 rounded-[2rem] reveal">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">2011 — 2014</span>
+                    <h4 class="text-xl font-bold mt-3 mb-6 leading-tight uppercase">Kultūras un biznesa sakari</h4>
+                    <p class="text-sm text-slate-500 mb-6">Daugavpils Universitāte (Bakalaurs)</p>
+                    <p class="text-xs text-slate-500 leading-relaxed italic">Austrumeiropas biznesa vides izpēte, datu analīzes metodes (intervijas, aptaujas) un projektu koordinēšana.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERTISE / SKILLS -->
+    <section class="py-32 bg-dark text-white overflow-hidden">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="grid md:grid-cols-2 gap-20">
+                <div class="reveal">
+                    <h2 class="text-3xl font-bold mb-12 text-blue-400 italic uppercase tracking-tighter">Ekspertīze</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700 hover:border-blue-500 transition-colors">Kaizen</span>
+                        <span class="px-5 py-3 bg-blue-600/20 rounded-2xl text-sm border border-blue-500/50 font-bold text-blue-300">Lean Management</span>
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700">ISO Standards</span>
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700 font-bold text-white">ClickUp</span>
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700">Jira / Asana / Trello</span>
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700">Six Sigma White Belt</span>
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700">Software Manual QA</span>
+                        <span class="px-5 py-3 bg-slate-800/50 rounded-2xl text-sm border border-slate-700 text-blue-200">MI Prompt Design</span>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h2 class="text-3xl font-bold mb-12 text-blue-400 italic uppercase tracking-tighter">Līderība</h2>
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="flex items-center space-x-5 p-5 bg-slate-800/30 rounded-2xl border border-slate-700 hover:bg-slate-800 transition-all">
+                            <div class="w-10 h-10 bg-blue-600/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-crown text-blue-400"></i>
+                            </div>
+                            <span class="font-bold text-sm tracking-tight uppercase">Komandu iedvesmošana</span>
+                        </div>
+                        <div class="flex items-center space-x-5 p-5 bg-slate-800/30 rounded-2xl border border-slate-700 hover:bg-slate-800 transition-all">
+                            <div class="w-10 h-10 bg-blue-600/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-users-viewfinder text-blue-400"></i>
+                            </div>
+                            <span class="font-bold text-sm tracking-tight uppercase">Komandu sadarbības vadība</span>
+                        </div>
+                        <div class="flex items-center space-x-5 p-5 bg-slate-800/30 rounded-2xl border border-slate-700 hover:bg-slate-800 transition-all">
+                            <div class="w-10 h-10 bg-blue-600/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-brain text-blue-400"></i>
+                            </div>
+                            <span class="font-bold text-sm tracking-tight uppercase">Krīžu un problēmu risināšana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-32 bg-white relative">
+        <div class="container mx-auto px-6 text-center reveal">
+            <h2 class="text-6xl md:text-8xl font-black mb-16 italic text-slate-900 uppercase tracking-tighter">Sazināsimies?</h2>
+            <div class="flex flex-col md:flex-row justify-center gap-12 md:gap-20 items-center">
+                <div class="group cursor-pointer">
+                    <p class="text-[10px] uppercase font-black text-slate-300 tracking-[0.3em] mb-4">E-pasts</p>
+                    <a href="mailto:olesya.teivan@gmail.com" class="text-2xl md:text-3xl font-bold hover:text-blue-600 transition duration-300">olesya.teivan@gmail.com</a>
+                </div>
+                <div class="group cursor-pointer">
+                    <p class="text-[10px] uppercase font-black text-slate-300 tracking-[0.3em] mb-4">Social</p>
+                    <a href="https://www.linkedin.com/in/olesya-teivan/" target="_blank" class="text-2xl md:text-3xl font-bold hover:text-blue-600 transition duration-300">LinkedIn Profils</a>
+                </div>
+            </div>
+            
+            <div class="mt-32 pt-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-[10px] text-slate-400 font-bold uppercase tracking-widest gap-6">
+                <div>&copy; 2026 Oļesja Teivāne</div>
+                <div class="flex space-x-6 italic">
+                    <span>Strategic Leadership</span>
+                    <span>Process Optimization</span>
+                </div>
+                <div>Visas tiesības aizsargātas</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll(".reveal");
+            const windowHeight = window.innerHeight;
+            
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add("active");
+                }
+            });
+        }
+
+        function parallaxEffect() {
+            const scroll = window.pageYOffset;
+            const bg = document.querySelector("#hero-bg");
+            const title = document.querySelector("#hero-title");
+            
+            if (bg) {
+                bg.style.transform = `translateY(${scroll * 0.3}px)`;
+            }
+            if (title) {
+                title.style.transform = `translateY(${scroll * -0.05}px)`;
+                title.style.opacity = 1 - (scroll / 800);
+            }
+        }
+
+        window.addEventListener("scroll", () => {
+            revealOnScroll();
+            parallaxEffect();
+        });
+
+        window.onload = function() {
+            revealOnScroll();
+            
+            gsap.from("#hero-title", {
+                duration: 1.2, 
+                y: 80, 
+                opacity: 0, 
+                skewY: 3,
+                ease: "power4.out"
+            });
+            
+            gsap.from("#hero-sub", {
+                duration: 1.2, 
+                y: 30, 
+                opacity: 0, 
+                delay: 0.3, 
+                ease: "power4.out"
+            });
+        };
+    </script>
+</body>
+</html>
